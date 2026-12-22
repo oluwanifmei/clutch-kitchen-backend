@@ -1,0 +1,17 @@
+{
+  "name": "clutch-kitchen-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local server.js",
+    "test": "node --test",
+    "db:check": "node --env-file-if-exists=.env.local check-db.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
