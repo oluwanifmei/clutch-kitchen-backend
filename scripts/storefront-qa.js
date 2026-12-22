@@ -164,7 +164,7 @@ try{
    for(const p of [home,menu,events,checkout,contact])await p.close()
  }
  await btn(a,'Sign out').click()
- await a.waitForSelector('.admin-login')
+ await a.waitForSelector('.account-open[aria-label="Sign in"]')
  console.log('Sign out passed')
 }finally{
  await browser.close()

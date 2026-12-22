@@ -95,7 +95,7 @@ try{
     console.log(width,title)
   }
   await a.getByText('Sign out').click()
-  await a.waitForSelector('.admin-login')
+  await a.waitForSelector('.account-open[aria-label="Sign in"]')
   await p.reload()
   await p.locator('.now h3').filter({hasText:width===390?'Picked up':'Delivered'}).waitFor()
   console.log('Fulfilment and logout OK',width)
