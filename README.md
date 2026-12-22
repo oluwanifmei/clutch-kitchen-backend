@@ -25,3 +25,5 @@ POST /api/catering-requests stores an enquiry. The owner can manage products, qu
 scripts/integration.js and scripts/browser-qa.js use real database writes and mock Paystack only. Use an isolated test project and supply the test administrator JSON with email and password via stdin, never command arguments. Browser QA requires Playwright, Edge, and the local Vite app. Remove the synthetic data identified by the printed QA marker after testing. npm test requires no external services.
 
 Use Change password beside Sign out to set a new owner password. The encrypted bootstrap file only contains the original password. Changing a password invalidates existing sessions and does not update that file.
+
+GET /api/storefront reads the public catalog, active packages and allowlisted business details in one PostgreSQL snapshot. It requires DATABASE_URL. scripts/storefront-qa.js uses the existing administrator JSON input format and Playwright Edge against the local Vite site. It runs dashboard and customer checks using a dedicated transaction and rolls back test records. Pass --operations for fulfilment, payment filters, quotes and reporting. Sequence numbers may advance.

@@ -1,3 +1,4 @@
+import {storefront} from './lib/storefront.js'
 import admin,{catering,profile} from './lib/admin.js'
 import {rateLimit} from 'express-rate-limit'
 import express from 'express'
@@ -14,6 +15,7 @@ app.post('/api/payments/webhook',express.raw({type:'application/json'}),webhook)
 app.use(express.json({limit:'24kb'}))
 app.use('/api/admin',admin)
 app.get('/api/profile',profile)
+app.get('/api/storefront',storefront)
 const writes=rateLimit({windowMs:60000,limit:15})
 app.post('/api/catering-requests',writes,catering)
 app.get('/api/payments/config',(_,res)=>res.json({test:ready()}))
@@ -40,4 +42,5 @@ app.get('/api/catering-packages',async(req,res)=>res.json(await catalog('caterin
 app.use((err,req,res,next)=>res.status(err.status===400?400:503).json({error:'Request unavailable'}))
 export const server=createServer(app)
 if(process.argv[1]===import.meta.filename)server.listen(process.env.PORT||3001,process.env.RENDER?'0.0.0.0':'127.0.0.1')
+
 
