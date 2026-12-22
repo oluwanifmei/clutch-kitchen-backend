@@ -23,3 +23,5 @@ POST /api/catering-requests stores an enquiry. The owner can manage products, qu
 ## Integration tests
 
 scripts/integration.js and scripts/browser-qa.js use real database writes and mock Paystack only. Use an isolated test project and supply the test administrator JSON with email and password via stdin, never command arguments. Browser QA requires Playwright, Edge, and the local Vite app. Remove the synthetic data identified by the printed QA marker after testing. npm test requires no external services.
+
+Use Change password beside Sign out to set a new owner password. The encrypted bootstrap file only contains the original password. Changing a password invalidates existing sessions and does not update that file.
