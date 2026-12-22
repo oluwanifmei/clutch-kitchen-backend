@@ -1,3 +1,5 @@
+import admin,{catering} from './lib/admin.js'
+import {rateLimit} from 'express-rate-limit'
 import express from 'express'
 import cors from 'cors'
 import {createServer} from 'node:http'
@@ -10,8 +12,11 @@ app.disable('x-powered-by')
 app.use(cors({origin:process.env.FRONTEND_URL||'http://127.0.0.1:5173'}))
 app.post('/api/payments/webhook',express.raw({type:'application/json'}),webhook)
 app.use(express.json({limit:'24kb'}))
+app.use('/api/admin',admin)
+const writes=rateLimit({windowMs:60000,limit:15})
+app.post('/api/catering-requests',writes,catering)
 app.get('/api/payments/config',(_,res)=>res.json({test:ready()}))
-app.post('/api/payments/initialize',initialize)
+app.post('/api/payments/initialize',writes,initialize)
 app.get('/api/orders/:reference',orderStatus)
 
 async function catalog(path){
