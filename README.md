@@ -1,19 +1,13 @@
-# Clutch Kitchen backend
+# Clutch Kitchen Express API
 
-Separate Node.js API for the Clutch Kitchen storefront. Each api/ file exports a Vercel handler. The local server exposes the same GET routes on 127.0.0.1:3001.
+Run npm ci, copy .env.example to .env.local if absent and run npm run dev. The local API uses 127.0.0.1:3001. Use npm test for isolated tests. Render uses render.yaml and npm start. Set FRONTEND_URL to the exact frontend origin without a trailing slash.
 
-## Local development
+## Catalog
 
-Use Node 22.9 or newer. Run npm ci. Copy .env.example to .env.local if the latter is absent. Set DATABASE_URL to the Supabase transaction pooler URI with a URL-encoded password. Keep credentials server-side. TLS certificate verification is enabled. If a project CA is required, set SUPABASE_CA_PEM to the trusted certificate with escaped newlines.
+SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY enable the public catalog via Supabase REST. GET /api/products, /api/catering-packages and /api/health support the storefront. The migrations are already applied to the London project. They include illustrative products and packages. Only available products, categories and active packages have anonymous read policies.
 
-- npm test runs HTTP route checks with a mocked database.
-- npm run db:check checks connectivity and the nine expected public tables without changing data.
-- npm run dev starts the local API. Restart after configuration changes.
+## Test payments
 
-## Database
+Configure DATABASE_URL with a trusted pooled server role and URL-encoded password. Use npm run db:check to check the nine tables. Set SUPABASE_CA_PEM if needed for certificate verification. Never expose server credentials in Vite. Configure PAYSTACK_SECRET_KEY with an sk_test_ key only. Set PAYSTACK_WEBHOOK_SECRET when using Paystack-Signature. Otherwise the handler expects x-paystack-signature. Register the public HTTPS endpoint /api/payments/webhook in test mode. Restart after changes.
 
-The initial migration in supabase/migrations uses the project schema and enables row level security with no direct browser access. Inspect existing tables before applying to a new project. Use a trusted backend database role with access to the required tables. No demo orders, admin accounts or credentials are seeded.
-
-GET /api/health checks access to products. GET /api/products lists available products and categories. Both return 503 if the database is unavailable.
-
-Frontend preview data remains separate. Authentication, order writes, payment confirmation and catering writes are pending.
+POST /api/payments/initialize validates the basket and creates a pending order before redirecting to hosted checkout. Only the signed webhook plus server verification can confirm a test payment. GET /api/orders/:reference returns limited status information. Test with synthetic customer data only. The API does not implement production abuse controls, expired order cleanup, notifications, admin auth or catering writes. Confirm actual checkout, retry and fulfillment behavior before launch.
