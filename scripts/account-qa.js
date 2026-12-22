@@ -68,7 +68,7 @@ try{
   await btn(p,'Sign in').last().click()
   await p.waitForSelector('.account-dialog a[href="/track"]')
   await p.click('.account-close')
-  await p.locator('#bestsellers button').first().click()
+  await p.locator('#bestsellers .dish-order button').first().click()
   await p.goto(base+'/checkout')
   await p.waitForFunction(()=>document.querySelector('[name=customer]')?.value==='Test Guest')
   assert.equal(await p.locator('[name=email]').inputValue(),credentials.email)
